@@ -10,7 +10,6 @@ dist/
 !.env.example
 
 # The previous static site, kept locally for reference only
-/old/
 
 # OS / editor
 .DS_Store

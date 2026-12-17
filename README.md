@@ -56,5 +56,3 @@ npm run preview
 Vercel detects Astro automatically: build command `npm run build`, output `dist`. `vercel.json` adds caching and security headers. The live URL is set in `site.url` in `src/data/site.ts`; update it if the domain changes.
 
 `public/og.jpg` and `public/og/<slug>.jpg` are the social share images: 1200×630 captures of the homepage hero and each case study's header. Retake them if those change.
-
-The previous static site is kept locally in `old/` for reference and is not committed or deployed.
