@@ -13,14 +13,14 @@ export const site = {
   name: 'Abir Shahadat Purab',
   short: 'A.S. Purab',
   role: 'Product Engineer',
-  title: 'A.S. Purab | Product Engineer: Web, Mobile & Desktop Apps',
+  title: 'Abir Shahadat Purab | Product Engineer: Web, Mobile & Desktop Apps',
   description:
     'Abir Shahadat Purab is a product engineer in Dhaka who designs and builds full-stack web, mobile and desktop apps: CRMs, marketplaces and SaaS platforms.',
   lead: 'I design and build software products end to end: web apps, mobile and desktop apps, and the APIs and servers behind them.',
   availability: 'Open to freelance projects and full-time roles.',
   location: 'Dhaka, Bangladesh',
   locale: 'en_US',
-  ogImageAlt: 'A.S. Purab, product engineer, on a navy blueprint grid',
+  ogImageAlt: 'Abir Shahadat Purab, product engineer, on a navy blueprint grid',
   resume: 'https://drive.google.com/uc?export=download&id=1W8qPuVGPiei-FxNkIHyhPjw7GC4V2Bb1',
 };
 

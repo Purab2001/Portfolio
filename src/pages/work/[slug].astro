@@ -41,18 +41,18 @@ const sections = [
 ];
 ---
 <Base
-  title={`${w.name} case study | ${site.short}, ${site.role}`}
+  title={`${w.name} case study | ${site.name}, ${site.role}`}
   description={w.description}
   ogImage={`/og/${w.id}.jpg`}
-  ogImageAlt={`${w.name} case study by ${site.short}`}
+  ogImageAlt={`${w.name} case study by ${site.name}`}
   ogType="article"
   schema={buildCaseSchema(w)}
 >
   <header class="top">
     <div class="wrap top__bar">
       <a class="top__mark mono" href="/" aria-label={`${site.short}, home`}>
-        <span class="top__logo" aria-hidden="true">AP</span>
-        <span>A.S. Purab <span class="dim">— DWG {w.sheet}</span></span>
+        <span class="top__logo" aria-hidden="true">ASP</span>
+        <span><span class="top__name">{site.name}</span> <span class="dim">— DWG {w.sheet}</span></span>
       </a>
       <nav class="top__nav mono" aria-label="On this page">
         {sections.map((s) => <a href={`#${s.id}`} data-nav={s.id}>{s.label}</a>)}

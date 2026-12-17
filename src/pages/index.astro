@@ -11,8 +11,8 @@ const year = new Date().getFullYear();
   <header class="top">
     <div class="wrap top__bar">
       <a class="top__mark mono" href="#top" aria-label={`${site.short}, back to top`}>
-        <span class="top__logo" aria-hidden="true">AP</span>
-        <span>A.S. Purab <span class="dim">— Sheet <span data-sheet>01</span> / 06</span></span>
+        <span class="top__logo" aria-hidden="true">ASP</span>
+        <span><span class="top__name">{site.name}</span> <span class="dim">— Sheet <span data-sheet>01</span> / 06</span></span>
       </a>
       <nav class="top__nav mono" aria-label="Sections">
         {nav.map((n) => (
@@ -38,7 +38,7 @@ const year = new Date().getFullYear();
           <a class="btn btn--line" href={site.resume} rel="noopener">Download résumé</a>
         </div>
         <dl class="titleblock mono">
-          <div><dt>Drawn by</dt><dd>A.S. Purab</dd></div>
+          <div><dt>Drawn by</dt><dd>{site.name}</dd></div>
           <div><dt>Based in</dt><dd>Dhaka, BD · remote</dd></div>
           <div><dt>Live client platforms</dt><dd>{work.length}</dd></div>
           <div><dt>Builds for</dt><dd>Web · iOS · Android · desktop</dd></div>

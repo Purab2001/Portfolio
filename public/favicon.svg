@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="10" fill="#0F2238"/>
   <path d="M8 20V8h12M56 44v12H44" fill="none" stroke="#6CCBFF" stroke-width="4"/>
-  <text x="32" y="41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="24" fill="#E8EEF5">AP</text>
+  <text x="32" y="41" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="19" letter-spacing="-0.5" fill="#E8EEF5">ASP</text>
 </svg>
