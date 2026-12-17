@@ -3,16 +3,17 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SystemDiagram from '../components/SystemDiagram.astro';
 import portrait from '../assets/portrait.png';
-import { site, contact, nav, work, builds, earlier, services, capabilities, history } from '../data/site';
+import { site, contact, nav, work, builds, earlier, services, capabilities, history, faq } from '../data/site';
+import { buildFaqSchema } from '../data/schema';
 
 const year = new Date().getFullYear();
 ---
-<Base>
+<Base schema={buildFaqSchema()}>
   <header class="top">
     <div class="wrap top__bar">
       <a class="top__mark mono" href="#top" aria-label={`${site.short}, back to top`}>
         <span class="top__logo" aria-hidden="true">ASP</span>
-        <span><span class="top__name">{site.name}</span> <span class="dim">— Sheet <span data-sheet>01</span> / 06</span></span>
+        <span><span class="top__name">{site.name}</span> <span class="dim">— Sheet <span data-sheet>01</span> / 07</span></span>
       </a>
       <nav class="top__nav mono" aria-label="Sections">
         {nav.map((n) => (
@@ -204,9 +205,25 @@ const year = new Date().getFullYear();
     </section>
 
     <!-- SHEET 06: contact -->
-    <section id="contact" class="wrap sheet contact" data-section="06">
-      <div>
+    <section id="faq" class="wrap sheet" data-section="06">
+      <header class="sheet__head">
         <p class="kicker mono">Sheet 06</p>
+        <h2>General notes</h2>
+        <p class="sheet__intro">Short answers to the questions clients and recruiters ask most.</p>
+      </header>
+      <dl class="faq">
+        {faq.map((f, i) => (
+          <div class="faq__item">
+            <dt><span class="mono accent">N{i + 1}</span> {f.q}</dt>
+            <dd>{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section id="contact" class="wrap sheet contact" data-section="07">
+      <div>
+        <p class="kicker mono">Sheet 07</p>
         <h2 class="contact__title">Request<br />a build.</h2>
         <p class="contact__lead">A product to build, a role to fill, or just a question. Send the brief and I’ll get back to you shortly.</p>
         <a class="contact__email" href={`mailto:${contact.email}`}>{contact.email}</a>

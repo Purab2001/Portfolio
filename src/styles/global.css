@@ -322,6 +322,17 @@ figcaption { display: flex; justify-content: space-between; gap: 12px; margin-to
   .pager__link strong { font-size: 20px; }
 }
 
+/* FAQ (sheet 06) */
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.faq__item { padding: 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); }
+.faq dt { font-size: 18px; font-weight: 700; line-height: 1.3; }
+.faq dt .mono { font-size: 12px; margin-right: 6px; }
+.faq dd { margin: 10px 0 0; color: var(--soft); font-size: 15px; line-height: 1.6; }
+@media (max-width: 860px) {
+  .faq { grid-template-columns: 1fr; }
+  .faq__item { padding: 16px; }
+}
+
 /* Scrollbars: thin, navy track, linework thumb, cyan on hover */
 ::-webkit-scrollbar { width: 12px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg); }

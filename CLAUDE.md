@@ -12,14 +12,14 @@ npm run preview   # serve dist/
 
 `api/send-email.js` only runs on Vercel (or `vercel dev`). Under `astro dev`/`astro preview` the contact form always shows its error state; test the handler by importing it in Node with a mock `req`/`res`.
 
-Pushing to `main` deploys to production (purab-webfolio.vercel.app) through Vercel's Git integration.
+Pushing to `main` deploys to production (https://www.abirshahadatpurab.me) through Vercel's Git integration. `vercel.json` permanently redirects the old `purab-webfolio.vercel.app` host there.
 
 ## Architecture
 
 A static Astro site: a homepage plus one case-study page per client project. Everything is generated from typed data, so most content changes are data edits, not template edits.
 
 - **Content lives in data, not templates.** `src/data/site.ts` holds homepage content (`site`, `contact`, `nav`, `builds`, `earlier`, `services`, `capabilities`, `history`) and re-exports `work` from `src/data/work/`. Each client project is one file there (`crownvo.ts`, …) typed by `CaseStudy` in `work/types.ts`; `work/index.ts` sets their order, which also drives the prev/next pager and sheet numbers.
-- **One source feeds every output.** `index.astro`, `pages/work/[slug].astro` (`getStaticPaths` over `work`), `data/schema.ts` (JSON-LD `@graph`: WebSite/ProfilePage/Person/ItemList on the homepage, plus Article/BreadcrumbList from `buildCaseSchema` on case pages), and the `sitemap.xml.ts`, `robots.txt.ts`, `llms.txt.ts` endpoints all read the same data. Adding a case study means adding its data file and cover; routes, sitemap and schema follow.
+- **One source feeds every output.** `index.astro`, `pages/work/[slug].astro` (`getStaticPaths` over `work`), `data/schema.ts` (JSON-LD `@graph`: WebSite/ProfilePage/Person/ItemList on the homepage, plus Article/BreadcrumbList from `buildCaseSchema` on case pages), and the `sitemap.xml.ts`, `robots.txt.ts`, `llms.txt.ts` and `llms-full.txt.ts` endpoints all read the same data. `faq` in `site.ts` feeds the visible FAQ sheet, the FAQPage schema and `llms.txt` at once, so an edit there changes all three. Adding a case study means adding its data file and cover; routes, sitemap and schema follow.
 - **Screenshot galleries are file-driven.** `src/lib/screens.ts` eager-globs `src/assets/work/<slug>/*`. The filename `<group>-<nn>-<name>` (group: `web` | `admin` | `desktop` | `mobile`) decides grouping, order and phone framing; captions come from the case study's `captions` map keyed by filename. Missing files are skipped, never shown as placeholders. Covers are `src/assets/work/<slug>.png`.
 - **`SystemDiagram.astro`** renders the three-layer diagram (apps / services / data & infra) from `CaseStudy.system`; it is shared by the homepage cards and the case pages. `pending: true` boxes render dashed as "in development".
 - **`Base.astro`** owns `<head>`: canonical URL (no trailing slash), per-page title/description/`ogImage`, and the JSON-LD passed in as `schema`.

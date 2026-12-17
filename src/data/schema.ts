@@ -1,6 +1,6 @@
 // Structured data (schema.org JSON-LD), generated from the same content the
 // page shows. Nothing here is invented.
-import { site, contact, work, capabilities } from './site';
+import { site, contact, work, capabilities, faq } from './site';
 import type { CaseStudy } from './work/types';
 
 export function buildSchema(extra?: object) {
@@ -36,7 +36,9 @@ export function buildSchema(extra?: object) {
         '@type': 'Person',
         '@id': id('person'),
         name: site.name,
-        alternateName: site.short,
+        alternateName: [site.short, 'ASP', 'Purab'],
+        givenName: 'Abir Shahadat',
+        familyName: 'Purab',
         url: `${root}/`,
         image: ogImage,
         jobTitle: site.role,
@@ -44,7 +46,14 @@ export function buildSchema(extra?: object) {
         email: `mailto:${contact.email}`,
         address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
         alumniOf: { '@type': 'CollegeOrUniversity', name: 'National University, Bangladesh' },
-        knowsAbout: capabilities.flatMap((c) => c.items),
+        knowsAbout: ['Product engineering', 'Full-stack web development', 'Mobile app development', 'Desktop app development', 'UI design', ...capabilities.flatMap((c) => c.items)],
+        knowsLanguage: ['en', 'bn'],
+        hasOccupation: { '@type': 'Occupation', name: site.role, occupationLocation: { '@type': 'Country', name: 'Bangladesh' } },
+        hasCredential: [
+          { '@type': 'EducationalOccupationalCredential', name: 'Meta Full-Stack Engineer Specialization', credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: 'Meta' }, url: 'https://www.coursera.org/account/accomplishments/specialization/G5GBQRUZWRUL' },
+          { '@type': 'EducationalOccupationalCredential', name: 'Meta Front-End Developer Professional Certificate', credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: 'Meta' }, url: 'https://www.coursera.org/account/accomplishments/professional-cert/H7RTJ3ARQKMQ' },
+          { '@type': 'EducationalOccupationalCredential', name: 'Complete Web Development', credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: 'Programming Hero' } },
+        ],
         sameAs: [contact.github, contact.linkedin, contact.x],
       },
       {
@@ -67,6 +76,16 @@ export function buildSchema(extra?: object) {
       },
       ...(Array.isArray(extra) ? extra : extra ? [extra] : []),
     ],
+  };
+}
+
+// FAQPage for the homepage: the same questions and answers the page shows.
+export function buildFaqSchema() {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${site.url}/#faq`,
+    isPartOf: { '@id': `${site.url}/#website` },
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   };
 }
 

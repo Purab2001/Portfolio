@@ -2,16 +2,16 @@
 
 Personal portfolio of Abir Shahadat Purab, product engineer for web, mobile and desktop apps.
 
-**Live:** [purab-webfolio.vercel.app](https://purab-webfolio.vercel.app)
+**Live:** [abirshahadatpurab.me](https://www.abirshahadatpurab.me)
 
 Built with [Astro](https://astro.build) in a "blueprint" style: a navy drawing sheet with white linework and one cyan accent. Every section is numbered like a sheet in a set of technical drawings.
 
 ## What's in it
 
-- **Homepage**: hero, client work with system diagrams, other builds, capabilities, history and a contact form.
+- **Homepage**: hero, client work with system diagrams, other builds, capabilities, history, FAQ and a contact form.
 - **Case studies**: one page per client project at `/work/<slug>`. Each covers the brief, my role, key decisions, the system diagram, a screenshot gallery with a full-size viewer, the stack and the outcome.
 - **Contact form**: sends messages through EmailJS from a Vercel function, so the keys never reach the browser.
-- **SEO**: per-page titles, descriptions and share images, JSON-LD structured data, `sitemap.xml`, `robots.txt` and `llms.txt`.
+- **SEO, AEO and GEO**: per-page titles, descriptions and share images; JSON-LD structured data (Person, FAQPage, Article, BreadcrumbList); `sitemap.xml`; a `robots.txt` that explicitly allows AI search crawlers; and `llms.txt` plus `llms-full.txt` for AI assistants.
 - **Accessibility**: one `h1` per page, alt text on every image, keyboard-friendly viewer, and no animation for people who prefer reduced motion.
 
 ## Tech stack
@@ -47,7 +47,7 @@ Everything on the homepage comes from `src/data/site.ts`:
 - `site`: name, title, description and résumé link
 - `contact`: email, WhatsApp and profile links
 - `builds` and `earlier`: other and older projects
-- `services`, `capabilities` and `history`
+- `services`, `capabilities`, `history` and `faq` (the FAQ answers also feed the FAQPage schema and `llms.txt`, so keep them factual)
 
 Case studies live in `src/data/work/`, one file per project, listed in order in `index.ts`. The page text, structured data, sitemap and `llms.txt` are all generated from these files, so they stay in step.
 
@@ -85,4 +85,4 @@ npm run preview   # serves the build
 
 Pushing to `main` deploys to Vercel. Vercel detects Astro automatically (build command `npm run build`, output `dist`), and `vercel.json` adds caching and security headers.
 
-If the domain changes, update `site.url` in `src/data/site.ts`. If the homepage hero or a case study's header changes, retake its share image (`public/og.jpg` or `public/og/<slug>.jpg`, 1200×630).
+The canonical address is `https://www.abirshahadatpurab.me` (`site.url` in `src/data/site.ts`). The bare domain redirects to `www` in Vercel's domain settings, and `vercel.json` permanently redirects the old `purab-webfolio.vercel.app` address. If the domain changes, update `site.url` and that redirect. If the homepage hero or a case study's header changes, retake its share image (`public/og.jpg` or `public/og/<slug>.jpg`, 1200×630).
