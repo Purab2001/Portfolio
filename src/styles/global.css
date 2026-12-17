@@ -315,11 +315,11 @@ figcaption { display: flex; justify-content: space-between; gap: 12px; margin-to
   .cs-sec__body { border-top: 0; }
   .titleblock--wide { grid-template-columns: 1fr 1fr; }
   .role-cols, .decisions, .gallery { grid-template-columns: 1fr; }
-  .pager { grid-template-columns: 1fr; }
-  .pager__link--next { text-align: left; }
 }
 @media (max-width: 560px) {
-  .titleblock--wide { grid-template-columns: 1fr; }
+  .pager { gap: 12px; padding-top: 48px; }
+  .pager__link { padding: 14px; }
+  .pager__link strong { font-size: 20px; }
 }
 
 /* Scrollbars: thin, navy track, linework thumb, cyan on hover */
@@ -361,15 +361,25 @@ figcaption { display: flex; justify-content: space-between; gap: 12px; margin-to
   :root { scroll-padding-top: 108px; }
   .hero, .case__body, .contact { grid-template-columns: 1fr; }
   .hero__fig { max-width: 420px; }
-  .case__meta { grid-template-columns: 1fr; width: 100%; }
+  .case__meta { grid-template-columns: 1fr 1fr; width: 100%; }
+  .case__meta div:first-child { grid-column: 1 / -1; }
   .case__meta div { max-width: none; }
   .system__layer, .system__link { grid-template-columns: 1fr; }
   .system__link i { grid-column: 1; }
   .system__layer { gap: 8px; }
 }
 @media (max-width: 560px) {
-  .cards, .services, .bom { grid-template-columns: 1fr; }
-  .titleblock { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  .services, .bom { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .services li:last-child:nth-child(odd), .bom__cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .services li, .bom__cell { padding: 14px; }
+  .services strong { font-size: 15px; }
+  .services li > span:last-child { font-size: 13px; }
+  .bom__cell ul { font-size: 14px; }
+  .titleblock dd { overflow-wrap: anywhere; }
+  .system__boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .box { padding: 8px 10px; }
+  .box span { overflow-wrap: anywhere; }
   .rev { grid-template-columns: 44px minmax(0, 1fr); }
   .rev__when { grid-column: 2; }
   .rev__id { grid-row: span 2; }
