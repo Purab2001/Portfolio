@@ -1,0 +1,33 @@
+---
+import type { CaseStudy } from '../data/work/types';
+
+interface Props {
+  study: CaseStudy;
+  title?: string;
+}
+const { study, title = 'System diagram' } = Astro.props;
+const layers = [
+  { key: 'apps', code: 'L1', label: 'Apps' },
+  { key: 'services', code: 'L2', label: 'Services' },
+  { key: 'data', code: 'L3', label: 'Data & infra' },
+] as const;
+---
+<div class="system" role="group" aria-label={`${study.name} system diagram`}>
+  <p class="system__title mono">{title}</p>
+  {layers.map((l, i) => (
+    <>
+      {i > 0 && <div class="system__link" aria-hidden="true"><i></i></div>}
+      <div class="system__layer">
+        <p class="system__label mono"><span class="accent">{l.code}</span> {l.label}</p>
+        <ul class="system__boxes">
+          {study.system[l.key].map((b) => (
+            <li class:list={['box', { 'box--pending': b.pending }]}>
+              <strong>{b.name}</strong>
+              <span class="mono">{b.tech}{b.pending ? ' · in development' : ''}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  ))}
+</div>

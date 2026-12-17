@@ -1,72 +1,73 @@
+// Vercel serverless function: sends the contact form through EmailJS.
+// The EmailJS keys are read on the server only (Vercel → Settings →
+// Environment Variables) and never reach the browser. See .env.example.
+
+const LIMITS = { name: 120, email: 200, message: 5000 };
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default async function handler(req, res) {
-  console.log('[send-email] ENV loaded:', {
-    serviceId: !!process.env.EMAILJS_SERVICE_ID,
-    templateId: !!process.env.EMAILJS_TEMPLATE_ID,
-    publicKey: !!process.env.EMAILJS_PUBLIC_KEY,
-    privateKey: !!process.env.EMAILJS_PRIVATE_KEY
-  });
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
-    return res.status(405).json({ ok: false, error: 'Method not allowed' });
+    return res.status(405).json({ ok: false, error: 'Method not allowed.' });
   }
 
-  const serviceId = process.env.EMAILJS_SERVICE_ID;
-  const templateId = process.env.EMAILJS_TEMPLATE_ID;
-  const publicKey = process.env.EMAILJS_PUBLIC_KEY;
-  const privateKey = process.env.EMAILJS_PRIVATE_KEY;
-
-  const missing = [ 'EMAILJS_SERVICE_ID', 'EMAILJS_TEMPLATE_ID', 'EMAILJS_PUBLIC_KEY', 'EMAILJS_PRIVATE_KEY' ]
-    .filter((k) => !process.env[k]);
-
-  if (missing.length) {
-    console.error('Missing EmailJS env vars:', missing.join(', '));
-    return res.status(500).json({ ok: false, error: 'Server missing EmailJS config: ' + missing.join(', ') });
+  const env = {
+    serviceId: process.env.EMAILJS_SERVICE_ID,
+    templateId: process.env.EMAILJS_TEMPLATE_ID,
+    publicKey: process.env.EMAILJS_PUBLIC_KEY,
+    privateKey: process.env.EMAILJS_PRIVATE_KEY,
+  };
+  if (Object.values(env).some((v) => !v)) {
+    console.error('[send-email] EmailJS environment variables are missing.');
+    return res.status(500).json({ ok: false, error: 'The form is not set up yet. Please email me directly.' });
   }
 
-  let body;
-  try {
-    body = typeof req.body === 'object' && req.body !== null ? req.body : JSON.parse(req.body || '{}');
-  } catch (e) {
-    return res.status(400).json({ ok: false, error: 'Invalid request body.' });
+  let body = req.body;
+  if (typeof body === 'string') {
+    try {
+      body = JSON.parse(body || '{}');
+    } catch {
+      return res.status(400).json({ ok: false, error: 'Invalid request.' });
+    }
   }
+  body = body && typeof body === 'object' ? body : {};
 
-  const { name, email, message, time } = body;
+  // Honeypot: a hidden field people never fill in. Bots that do get a quiet "ok".
+  if (body.company) return res.status(200).json({ ok: true });
+
+  const name = String(body.name ?? '').trim();
+  const email = String(body.email ?? '').trim();
+  const message = String(body.message ?? '').trim();
 
   if (!name || !email || !message) {
-    return res.status(400).json({ ok: false, error: 'Missing required fields.' });
+    return res.status(400).json({ ok: false, error: 'Please fill in your name, email and message.' });
   }
-
-  const payload = {
-    service_id: serviceId,
-    template_id: templateId,
-    user_id: publicKey,
-    accessToken: privateKey,
-    template_params: {
-      name,
-      email,
-      message,
-      time: time || new Date().toLocaleString(),
-    },
-  };
+  if (!EMAIL.test(email)) {
+    return res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
+  }
+  if (name.length > LIMITS.name || email.length > LIMITS.email || message.length > LIMITS.message) {
+    return res.status(400).json({ ok: false, error: 'That message is too long.' });
+  }
 
   try {
     const resp = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(payload)
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        service_id: env.serviceId,
+        template_id: env.templateId,
+        user_id: env.publicKey,
+        accessToken: env.privateKey,
+        template_params: { name, email, message, time: new Date().toUTCString() },
+      }),
     });
-
     if (!resp.ok) {
-      const text = await resp.text();
-      console.error('EmailJS API error:', resp.status, text);
-      return res.status(resp.status).json({ ok: false, error: 'Email provider rejected the request.', emailjsStatus: resp.status, emailjsResponse: text });
+      console.error('[send-email] EmailJS error:', resp.status, await resp.text());
+      return res.status(502).json({ ok: false, error: 'The message could not be sent. Please email me directly.' });
     }
-
     return res.status(200).json({ ok: true });
   } catch (err) {
-    console.error('EmailJS request failed:', err);
-    return res.status(502).json({ ok: false, error: 'Could not reach the email provider.' });
+    console.error('[send-email] Request failed:', err);
+    return res.status(502).json({ ok: false, error: 'The message could not be sent. Please email me directly.' });
   }
 }

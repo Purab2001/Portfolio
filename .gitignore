@@ -1,21 +1,21 @@
-# ── Secrets / local config (never commit) ──────────────────────────────
-# EmailJS credentials live in config.js (loaded by the browser at runtime)
-config.js
-.env
-.env.local
-.env.*.local
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
 
-# ── OS / editor cruft ──────────────────────────────────────────────────
+# Local config and secrets (never commit)
+.vercel/
+.env
+.env.*
+!.env.example
+
+# The previous static site, kept locally for reference only
+/old/
+
+# OS / editor
 .DS_Store
 Thumbs.db
 *.log
 .vscode/
 .idea/
-
-# ── Dependencies / build (in case tooling is added later) ───────────────
-node_modules/
-dist/
-.vercel/
-
-.vercel
-.env*
+.claude/

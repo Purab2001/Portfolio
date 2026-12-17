@@ -1,0 +1,226 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import SystemDiagram from '../../components/SystemDiagram.astro';
+import { site, work } from '../../data/site';
+import type { CaseStudy } from '../../data/work/types';
+import { buildCaseSchema } from '../../data/schema';
+import { screensFor } from '../../lib/screens';
+
+export function getStaticPaths() {
+  return work.map((w, i) => ({
+    params: { slug: w.id },
+    props: { w, prev: work[(i - 1 + work.length) % work.length], next: work[(i + 1) % work.length] },
+  }));
+}
+
+interface Props {
+  w: CaseStudy;
+  prev: CaseStudy;
+  next: CaseStudy;
+}
+const { w, prev, next } = Astro.props;
+const host = new URL(w.url).host;
+const galleries = await Promise.all(
+  screensFor(w.id, w.captions).map(async (g) => ({
+    ...g,
+    shots: await Promise.all(
+      g.shots.map(async (s) => ({ ...s, full: (await getImage({ src: s.src, width: s.phone ? 780 : 1800, format: 'webp' })).src })),
+    ),
+  })),
+);
+const year = new Date().getFullYear();
+const sections = [
+  { id: 'brief', label: 'Brief' },
+  { id: 'role', label: 'Role' },
+  { id: 'decisions', label: 'Decisions' },
+  { id: 'system', label: 'System' },
+  ...(galleries.length ? [{ id: 'screens', label: 'Screens' }] : []),
+  { id: 'stack', label: 'Stack' },
+  { id: 'outcome', label: 'Outcome' },
+];
+---
+<Base
+  title={`${w.name} case study | ${site.short}, ${site.role}`}
+  description={w.description}
+  ogImage={`/og/${w.id}.jpg`}
+  ogImageAlt={`${w.name} case study by ${site.short}`}
+  ogType="article"
+  schema={buildCaseSchema(w)}
+>
+  <header class="top">
+    <div class="wrap top__bar">
+      <a class="top__mark mono" href="/" aria-label={`${site.short}, home`}>
+        <span class="top__logo" aria-hidden="true">AP</span>
+        <span>A.S. Purab <span class="dim">— DWG {w.sheet}</span></span>
+      </a>
+      <nav class="top__nav mono" aria-label="On this page">
+        {sections.map((s) => <a href={`#${s.id}`} data-nav={s.id}>{s.label}</a>)}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap cs-hero" data-section={w.sheet}>
+      <nav class="crumbs mono" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/#work">Work</a></li>
+          <li aria-current="page">{w.name}</li>
+        </ol>
+      </nav>
+      <p class="kicker mono">Sheet {w.sheet} — full drawing</p>
+      <h1 class="cs-hero__title">{w.name}</h1>
+      <p class="cs-hero__kind">{w.kind}</p>
+
+      <dl class="titleblock titleblock--wide mono">
+        <div><dt>Role</dt><dd>{w.role}</dd></div>
+        <div><dt>Team</dt><dd>{w.team}</dd></div>
+        <div><dt>Year</dt><dd>{w.year}</dd></div>
+        <div><dt>Platforms</dt><dd>{w.platforms}</dd></div>
+        <div><dt>Status</dt><dd>{w.status}</dd></div>
+        <div><dt>Live</dt><dd><a href={w.url} rel="noopener" target="_blank">{host} ↗<span class="sr">(opens in a new tab)</span></a></dd></div>
+      </dl>
+
+      <figure class="cs-hero__shot">
+        <a href={w.url} rel="noopener" target="_blank" aria-label={`Open ${host} (opens in a new tab)`}>
+          <Image src={w.img} alt={w.imgAlt} widths={[640, 1000, 1400]} sizes="(max-width: 1240px) 94vw, 1120px" loading="eager" fetchpriority="high" />
+        </a>
+        <figcaption class="mono"><span>|</span><i></i><span>Fig. {w.sheet}.0 — {host}</span><i></i><span>|</span></figcaption>
+      </figure>
+
+      <div class="tldr">
+        <p class="kicker mono">In short</p>
+        <ul>{w.tldr.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </section>
+
+    <section id="brief" class="wrap cs-sec" data-section="brief">
+      <p class="cs-sec__label mono"><span class="accent">01</span> The brief</p>
+      <div class="cs-sec__body prose">{w.brief.map((p) => <p>{p}</p>)}</div>
+    </section>
+
+    <section id="role" class="wrap cs-sec" data-section="role">
+      <p class="cs-sec__label mono"><span class="accent">02</span> My role</p>
+      <div class="cs-sec__body">
+        <div class="role-cols">
+          <div>
+            <h2 class="cs-h">What I owned</h2>
+            <ul class="ticks">{w.owned.map((o) => <li>{o}</li>)}</ul>
+          </div>
+          {w.notOwned && (
+            <div>
+              <h2 class="cs-h">What others owned</h2>
+              <ul class="ticks ticks--dim">{w.notOwned.map((o) => <li>{o}</li>)}</ul>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <section id="decisions" class="wrap cs-sec" data-section="decisions">
+      <p class="cs-sec__label mono"><span class="accent">03</span> Key decisions</p>
+      <div class="cs-sec__body decisions">
+        {w.decisions.map((d, i) => (
+          <article class="decision">
+            <p class="mono accent small">D{i + 1}</p>
+            <h2 class="cs-h">{d.title}</h2>
+            <dl>
+              <div><dt class="mono">Context</dt><dd>{d.context}</dd></div>
+              <div><dt class="mono">Decision</dt><dd>{d.decision}</dd></div>
+              <div><dt class="mono">Why</dt><dd>{d.why}</dd></div>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="system" class="wrap cs-sec cs-sec--full" data-section="system">
+      <p class="cs-sec__label mono"><span class="accent">04</span> System</p>
+      <div class="cs-sec__body">
+        <p class="prose-lead">{w.systemNote}</p>
+        <SystemDiagram study={w} title={`${w.name} — system diagram`} />
+      </div>
+    </section>
+
+    {galleries.length > 0 && (
+      <section id="screens" class="wrap cs-sec cs-sec--full" data-section="screens">
+        <p class="cs-sec__label mono"><span class="accent">05</span> Screens</p>
+        <div class="cs-sec__body">
+          <p class="prose-lead">All screens show demo data. Click any screen to see it full size.</p>
+          {galleries.map((g) => (
+            <div class="gallery-group">
+              <h2 class="cs-h mono">{g.label}</h2>
+              <ul class:list={['gallery', { 'gallery--phone': g.id === 'mobile' }]}>
+                {g.shots.map((s) => (
+                  <li>
+                    <figure>
+                      <a class:list={['shot', { 'shot--phone': s.phone }]} href={s.full} data-lightbox data-caption={s.caption}>
+                        <Image
+                          src={s.src}
+                          alt={`${w.name}: ${s.caption}`}
+                          widths={s.phone ? [260, 520] : [560, 900, 1400]}
+                          sizes={s.phone ? '240px' : '(max-width: 860px) 92vw, 540px'}
+                        />
+                      </a>
+                      <figcaption class="mono">{s.caption}</figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section id="stack" class="wrap cs-sec" data-section="stack">
+      <p class="cs-sec__label mono"><span class="accent">{galleries.length ? '06' : '05'}</span> Stack</p>
+      <div class="cs-sec__body">
+        <div class="bom bom--auto">
+          {w.stackGroups.map((g) => (
+            <div class="bom__cell">
+              <p class="mono accent">{g.label}</p>
+              <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="outcome" class="wrap cs-sec" data-section="outcome">
+      <p class="cs-sec__label mono"><span class="accent">{galleries.length ? '07' : '06'}</span> Outcome</p>
+      <div class="cs-sec__body">
+        <ul class="ticks">{w.outcome.map((o) => <li>{o}</li>)}</ul>
+        <div class="actions" style="margin-top: 28px">
+          <a class="btn btn--solid" href={w.url} rel="noopener" target="_blank">Visit {host} ↗<span class="sr">(opens in a new tab)</span></a>
+          <a class="btn btn--line" href="/#contact">Start a project like this</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="wrap pager" aria-label="More case studies">
+      <a href={`/work/${prev.id}`} class="pager__link">
+        <span class="mono dim">← Previous · DWG {prev.sheet}</span>
+        <strong>{prev.name}</strong>
+      </a>
+      <a href={`/work/${next.id}`} class="pager__link pager__link--next">
+        <span class="mono dim">Next · DWG {next.sheet} →</span>
+        <strong>{next.name}</strong>
+      </a>
+    </nav>
+  </main>
+
+  <dialog class="lightbox" aria-label="Screenshot">
+    <form method="dialog"><button class="lightbox__close mono" aria-label="Close">Close ✕</button></form>
+    <img alt="" />
+    <p class="lightbox__cap mono"></p>
+  </dialog>
+
+  <footer class="wrap foot mono">
+    <span>© {year} {site.name}</span>
+    <a href="/">Back to all work</a>
+  </footer>
+
+  <script src="../../scripts/main.ts"></script>
+</Base>

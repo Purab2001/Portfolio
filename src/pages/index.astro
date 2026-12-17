@@ -1,0 +1,247 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SystemDiagram from '../components/SystemDiagram.astro';
+import portrait from '../assets/portrait.png';
+import { site, contact, nav, work, builds, earlier, services, capabilities, history } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+<Base>
+  <header class="top">
+    <div class="wrap top__bar">
+      <a class="top__mark mono" href="#top" aria-label={`${site.short}, back to top`}>
+        <span class="top__logo" aria-hidden="true">AP</span>
+        <span>A.S. Purab <span class="dim">— Sheet <span data-sheet>01</span> / 06</span></span>
+      </a>
+      <nav class="top__nav mono" aria-label="Sections">
+        {nav.map((n) => (
+          <a href={`#${n.id}`} data-nav={n.id}><span class="dim">{n.sheet}</span> {n.label}</a>
+        ))}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- SHEET 01: cover -->
+    <section id="top" class="wrap hero" data-section="01">
+      <div class="hero__text">
+        <div class="dim-line mono" aria-hidden="true">
+          <span>|</span><i class="draw"></i><span>WEB · MOBILE · DESKTOP</span><i class="draw"></i><span>|</span>
+        </div>
+        <p class="kicker mono">{site.name} · {site.location}</p>
+        <h1 class="hero__title">Product<br />engineer.</h1>
+        <p class="hero__lead">{site.lead}</p>
+        <p class="hero__avail"><span class="dot" aria-hidden="true"></span>{site.availability}</p>
+        <div class="actions">
+          <a class="btn btn--solid" href="#work">View the work</a>
+          <a class="btn btn--line" href={site.resume} rel="noopener">Download résumé</a>
+        </div>
+        <dl class="titleblock mono">
+          <div><dt>Drawn by</dt><dd>A.S. Purab</dd></div>
+          <div><dt>Based in</dt><dd>Dhaka, BD · remote</dd></div>
+          <div><dt>Live client platforms</dt><dd>{work.length}</dd></div>
+          <div><dt>Builds for</dt><dd>Web · iOS · Android · desktop</dd></div>
+        </dl>
+      </div>
+      <figure class="hero__fig">
+        <div class="frame">
+          <span class="corner corner--tl" aria-hidden="true"></span>
+          <span class="corner corner--br" aria-hidden="true"></span>
+          <Image
+            src={portrait}
+            alt="Abir Shahadat Purab in a navy suit and red tie, arms folded"
+            widths={[360, 560, 760]}
+            sizes="(max-width: 860px) 90vw, 460px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption class="mono"><span>Detail A — the engineer</span><span>Scale 1:1</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- SHEET 02: client work -->
+    <section id="work" class="wrap sheet" data-section="02">
+      <header class="sheet__head">
+        <p class="kicker mono">Sheet 02</p>
+        <h2>Client work</h2>
+        <p class="sheet__intro">Live platforms I designed and built for clients, from the first screen to the servers they run on.</p>
+      </header>
+
+      {work.map((w) => (
+        <article class="case" id={w.id} aria-labelledby={`${w.id}-title`}>
+          <div class="case__top">
+            <div>
+              <p class="kicker mono">DWG {w.sheet}</p>
+              <h3 id={`${w.id}-title`}><a href={`/work/${w.id}`}>{w.name}</a></h3>
+              <p class="case__kind">{w.kind}</p>
+            </div>
+            <dl class="case__meta mono">
+              <div><dt>Role</dt><dd>{w.role}</dd></div>
+              <div><dt>Team</dt><dd>{w.team}</dd></div>
+              <div><dt>Year</dt><dd>{w.year}</dd></div>
+            </dl>
+          </div>
+
+          <div class="case__body">
+            <figure class="case__shot">
+              <a href={w.url} rel="noopener" target="_blank" aria-label={`Open ${w.name} (opens in a new tab)`}>
+                <Image src={w.img} alt={w.imgAlt} widths={[480, 760, 1100]} sizes="(max-width: 860px) 92vw, 680px" />
+              </a>
+              <figcaption class="mono"><span>|</span><i></i><span>Fig. {w.sheet} — {new URL(w.url).host}</span><i></i><span>|</span></figcaption>
+            </figure>
+            <div class="case__text">
+              <p>{w.summary}</p>
+              <ul class="notes">
+                {w.notes.map((n, i) => (
+                  <li><span class="mono accent">{String(i + 1).padStart(2, '0')}</span>{n}</li>
+                ))}
+              </ul>
+              <div class="actions">
+                <a class="btn btn--solid btn--sm" href={`/work/${w.id}`}>Read the case study →</a>
+                <a class="btn btn--line btn--sm" href={w.url} rel="noopener" target="_blank">
+                  Visit {new URL(w.url).host}<span class="sr">(opens in a new tab)</span> ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <SystemDiagram study={w} />
+
+          <p class="stack mono"><span class="dim">Built with</span> {w.stack.join(' · ')}</p>
+        </article>
+      ))}
+    </section>
+
+    <!-- SHEET 03: other builds -->
+    <section id="builds" class="wrap sheet" data-section="03">
+      <header class="sheet__head">
+        <p class="kicker mono">Sheet 03</p>
+        <h2>Other builds</h2>
+      </header>
+      <div class="cards">
+        {builds.map((b) => (
+          <article class="card">
+            {b.img ? (
+              <Image class:list={['card__img', { 'card__img--phone': b.phone }]} src={b.img} alt={b.imgAlt ?? ''} widths={[400, 640]} sizes="(max-width: 860px) 92vw, 380px" />
+            ) : (
+              <div class="card__blank mono" aria-hidden="true"><span>NO DRAWING YET</span></div>
+            )}
+            <h3>{b.name}</h3>
+            <p>{b.kind}</p>
+            <p class="mono dim small">{b.stack}</p>
+            <div class="card__links mono">
+              {b.live && <a href={b.live} rel="noopener" target="_blank">Live ↗<span class="sr">(opens in a new tab)</span></a>}
+              {b.note && <span class="tag">{b.note}</span>}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <h3 class="sub mono">Earlier projects · 2023 — 2025</h3>
+      <div class="cards cards--small">
+        {earlier.map((b) => (
+          <article class="card">
+            {b.img && <Image class="card__img" src={b.img} alt={b.imgAlt ?? ''} widths={[400, 640]} sizes="(max-width: 860px) 92vw, 380px" />}
+            <h3>{b.name}</h3>
+            <p>{b.kind}</p>
+            <p class="mono dim small">{b.stack}</p>
+            <div class="card__links mono">
+              {b.live && <a href={b.live} rel="noopener" target="_blank">Live ↗<span class="sr">(opens in a new tab)</span></a>}
+              {b.code && <a href={b.code} rel="noopener" target="_blank">Code ↗<span class="sr">(opens in a new tab)</span></a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- SHEET 04: capabilities -->
+    <section id="capabilities" class="wrap sheet" data-section="04">
+      <header class="sheet__head">
+        <p class="kicker mono">Sheet 04</p>
+        <h2>Capabilities</h2>
+      </header>
+      <ul class="services">
+        {services.map((s) => (
+          <li><span class="mono accent">{s.code}</span><strong>{s.name}</strong><span>{s.text}</span></li>
+        ))}
+      </ul>
+      <h3 class="sub mono">Bill of materials</h3>
+      <div class="bom">
+        {capabilities.map((c) => (
+          <div class="bom__cell">
+            <p class="mono accent">{c.code} · {c.name}</p>
+            <ul>{c.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- SHEET 05: history -->
+    <section id="history" class="wrap sheet" data-section="05">
+      <header class="sheet__head">
+        <p class="kicker mono">Sheet 05</p>
+        <h2>Revision history</h2>
+      </header>
+      <ol class="revs">
+        {history.map((h) => (
+          <li class="rev">
+            <span class="rev__id mono accent">{h.rev}</span>
+            <span class="rev__when mono">{h.when}</span>
+            <div class="rev__body">
+              <strong>{h.title}</strong>
+              <p>{h.text}</p>
+              {h.links && (
+                <p class="mono small">
+                  {h.links.map((l) => <a href={l.href} rel="noopener" target="_blank">{l.label} ↗<span class="sr">(opens in a new tab)</span></a>)}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- SHEET 06: contact -->
+    <section id="contact" class="wrap sheet contact" data-section="06">
+      <div>
+        <p class="kicker mono">Sheet 06</p>
+        <h2 class="contact__title">Request<br />a build.</h2>
+        <p class="contact__lead">A product to build, a role to fill, or just a question. Send the brief and I’ll get back to you shortly.</p>
+        <a class="contact__email" href={`mailto:${contact.email}`}>{contact.email}</a>
+        <dl class="titleblock mono">
+          <div><dt>WhatsApp</dt><dd><a href={`https://wa.me/${contact.whatsapp}`} rel="noopener" target="_blank">{contact.whatsappLabel}</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href={contact.github} rel="noopener" target="_blank">Purab2001</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href={contact.linkedin} rel="noopener" target="_blank">a-s-purab</a></dd></div>
+          <div><dt>X</dt><dd><a href={contact.x} rel="noopener" target="_blank">@A_S_Purab</a></dd></div>
+        </dl>
+      </div>
+      <form class="contact__card form" id="contact-form" action="/api/send-email" method="post" novalidate>
+        <p class="form__title mono">Project brief · RFQ</p>
+        <label class="field">
+          <span class="mono">Your name</span>
+          <input name="name" type="text" autocomplete="name" required maxlength="120" />
+        </label>
+        <label class="field">
+          <span class="mono">Email</span>
+          <input name="email" type="email" autocomplete="email" required maxlength="200" />
+        </label>
+        <label class="field">
+          <span class="mono">What do you want to build?</span>
+          <textarea name="message" rows="6" required maxlength="5000"></textarea>
+        </label>
+        <label class="hp" aria-hidden="true">Company <input name="company" type="text" tabindex="-1" autocomplete="off" /></label>
+        <button class="btn btn--solid form__send" type="submit">Send the brief</button>
+        <p class="form__status mono" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="wrap foot mono">
+    <span>© {year} {site.name}</span>
+    <span>All dimensions in pixels · Built with Astro</span>
+  </footer>
+
+  <script src="../scripts/main.ts"></script>
+</Base>
