@@ -122,8 +122,9 @@ p { margin: 0; }
 .titleblock dd { margin: 4px 0 0; color: var(--ink); }
 
 .hero__fig { margin: 0; }
-.frame { position: relative; border: 1px solid var(--dim); padding: 14px; background: #16304d; }
-.frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; filter: grayscale(1) contrast(1.08); }
+/* No bottom padding: the portrait is a cut-out, so the suit runs into the frame's bottom edge. */
+.frame { position: relative; border: 1px solid var(--dim); padding: 14px 14px 0; background: #16304d; }
+.frame img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; filter: grayscale(1) contrast(1.08); }
 .corner { position: absolute; width: 22px; height: 22px; border: 0 solid var(--accent); }
 .corner--tl { left: -1px; top: -1px; border-left-width: 3px; border-top-width: 3px; }
 .corner--br { right: -1px; bottom: -1px; border-right-width: 3px; border-bottom-width: 3px; }
