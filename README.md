@@ -1,6 +1,6 @@
 # Abir Shahadat Purab — Portfolio
 
-Personal portfolio of Abir Shahadat Purab, product engineer for web, mobile and desktop apps.
+Personal portfolio of Abir Shahadat Purab, full-stack developer for web, mobile and desktop apps.
 
 **Live:** [abirshahadatpurab.me](https://www.abirshahadatpurab.me)
 

@@ -14,15 +14,15 @@ export const site = {
   url: 'https://www.abirshahadatpurab.me',
   name: 'Abir Shahadat Purab',
   short: 'A.S. Purab',
-  role: 'Product Engineer',
-  title: 'Abir Shahadat Purab | Product Engineer: Web, Mobile & Desktop Apps',
+  role: 'Full-Stack Developer',
+  title: 'Abir Shahadat Purab | Full-Stack Developer: Web, Mobile & Desktop Apps',
   description:
-    'Abir Shahadat Purab is a product engineer in Dhaka who designs and builds full-stack web, mobile and desktop apps: CRMs, marketplaces and SaaS platforms.',
+    'Abir Shahadat Purab is a full-stack developer in Dhaka who designs and builds web, mobile and desktop apps: CRMs, marketplaces and SaaS platforms.',
   lead: 'I design and build software products end to end: web apps, mobile and desktop apps, and the APIs and servers behind them.',
   availability: 'Open to freelance projects and full-time roles.',
   location: 'Dhaka, Bangladesh',
   locale: 'en_US',
-  ogImageAlt: 'Abir Shahadat Purab, product engineer, on a navy blueprint grid',
+  ogImageAlt: 'Abir Shahadat Purab, full-stack developer, on a navy blueprint grid',
   resume: 'https://drive.google.com/uc?export=download&id=1W8qPuVGPiei-FxNkIHyhPjw7GC4V2Bb1',
 };
 
@@ -130,7 +130,7 @@ export const capabilities = [
 export const faq = [
   {
     q: 'Who is Abir Shahadat Purab?',
-    a: 'Abir Shahadat Purab (A.S. Purab) is a product engineer based in Dhaka, Bangladesh. He designs and builds software products end to end: web apps, mobile and desktop apps, and the APIs and servers behind them.',
+    a: 'Abir Shahadat Purab (A.S. Purab) is a full-stack developer based in Dhaka, Bangladesh. He designs and builds software products end to end: web apps, mobile and desktop apps, and the APIs and servers behind them.',
   },
   {
     q: 'What has Abir Shahadat Purab built?',
@@ -158,7 +158,7 @@ export const history = [
   {
     rev: 'E',
     when: '2024 — now',
-    title: 'Freelance product engineer',
+    title: 'Freelance full-stack developer',
     text: 'Remote. Client platforms across web, mobile and desktop, solo and in two-person teams: Crownvo, Litelancer, Qagoj, Kolapata and Menon Khan.',
   },
   {

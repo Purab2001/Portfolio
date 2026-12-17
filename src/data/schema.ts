@@ -46,7 +46,7 @@ export function buildSchema(extra?: object) {
         email: `mailto:${contact.email}`,
         address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
         alumniOf: { '@type': 'CollegeOrUniversity', name: 'National University, Bangladesh' },
-        knowsAbout: ['Product engineering', 'Full-stack web development', 'Mobile app development', 'Desktop app development', 'UI design', ...capabilities.flatMap((c) => c.items)],
+        knowsAbout: ['Full-stack development', 'Web development', 'Mobile app development', 'Desktop app development', 'UI design', ...capabilities.flatMap((c) => c.items)],
         knowsLanguage: ['en', 'bn'],
         hasOccupation: { '@type': 'Occupation', name: site.role, occupationLocation: { '@type': 'Country', name: 'Bangladesh' } },
         hasCredential: [
